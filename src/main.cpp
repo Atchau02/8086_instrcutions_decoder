@@ -29,12 +29,20 @@ int main(int argc, char *argv[]) {
   bool even{false};
   char byte{};
   while (file.get(byte)) {
-    for (int i = 7; i >= 0; i--) {
-      std::cout << ((byte >> i) & 1);
-    }
-
     if (even) {
-      std::cout << std::endl;
+      std::cout << "MOD: " << ((byte >> 7) & 1) << ((byte >> 6) & 1);
+      std::cout << ", REG: " << ((byte >> 5) & 1) << ((byte >> 4) & 1)
+                << ((byte >> 3) & 1);
+      std::cout << ", R/M: " << ((byte >> 2) & 1) << ((byte >> 1) & 1)
+                << ((byte >> 0) & 1) << std::endl;
+    } else {
+      std::cout << "OPCODE: ";
+      for (int i = 7; i >= 2; i--) {
+        std::cout << ((byte >> i) & 1);
+      }
+
+      std::cout << ", d: " << ((byte >> 1) & 1);
+      std::cout << ", w: " << ((byte >> 0) & 1) << " ";
     }
 
     even = !even;
