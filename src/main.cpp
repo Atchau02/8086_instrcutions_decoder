@@ -1,6 +1,7 @@
 #include <fstream>
 #include <ios>
 #include <iostream>
+#include <string>
 
 // byte 1
 // OPCODE 6 bits
@@ -28,21 +29,35 @@ int main(int argc, char *argv[]) {
 
   bool even{false};
   char byte{};
+
   while (file.get(byte)) {
     if (even) {
-      std::cout << "MOD: " << ((byte >> 7) & 1) << ((byte >> 6) & 1);
-      std::cout << ", REG: " << ((byte >> 5) & 1) << ((byte >> 4) & 1)
-                << ((byte >> 3) & 1);
-      std::cout << ", R/M: " << ((byte >> 2) & 1) << ((byte >> 1) & 1)
-                << ((byte >> 0) & 1) << std::endl;
+      std::string mod{};
+      std::string reg{};
+      std::string rm{};
+
+      mod += char('0' + ((byte >> 7) & 1));
+      mod += char('0' + ((byte >> 6) & 1));
+      reg += char('0' + ((byte >> 5) & 1));
+      reg += char('0' + ((byte >> 4) & 1));
+      reg += char('0' + ((byte >> 3) & 1));
+      rm += char('0' + ((byte >> 2) & 1));
+      rm += char('0' + ((byte >> 1) & 1));
+      rm += char('0' + ((byte >> 0) & 1));
+
+      std::cout << "MOD: " << mod << ", REG: " << reg << ", R/M: " << rm
+                << std::endl;
     } else {
-      std::cout << "OPCODE: ";
+      std::string opcode{};
+      bool dBit = ((byte >> 1) & 1);
+      bool wBit = ((byte >> 0) & 1);
+
       for (int i = 7; i >= 2; i--) {
-        std::cout << ((byte >> i) & 1);
+        opcode += char('0' + ((byte >> i) & 1));
       }
 
-      std::cout << ", d: " << ((byte >> 1) & 1);
-      std::cout << ", w: " << ((byte >> 0) & 1) << " ";
+      std::cout << "OPCODE: " << opcode << ", d: " << dBit << ", w: " << wBit
+                << " ";
     }
 
     even = !even;
